@@ -140,7 +140,17 @@ td.n{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .dif{white-space:nowrap}
 .dif::before{content:"";display:inline-block;width:6px;height:6px;transform:rotate(45deg);margin-right:8px;background:currentColor;vertical-align:2px}
 .Easy{color:var(--em-l)}.Medium{color:var(--sx-l)}.Hard{color:var(--ink)}
-.fine{font-size:14px;color:var(--mute);margin-top:24px}
+.pats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.pats button{min-height:32px;padding:4px 12px;border:1px solid var(--rule);background:none;color:var(--mute);font:400 14px Spectral,Georgia,serif;transition:color .2s var(--ease),border-color .2s var(--ease)}
+.pats button span{margin-left:4px;opacity:.6;font-variant-numeric:tabular-nums}
+.pats button:hover{color:var(--ink);border-color:rgba(150,156,180,.4)}
+.pats button[aria-pressed="true"]{color:var(--neon);border-color:var(--neon)}
+.pager{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-top:16px;color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
+.pager[hidden]{display:none}
+.pager button{width:40px;height:40px;border:1px solid var(--rule);background:none;color:var(--ink);font:400 22px/1 "Cormorant Garamond",Georgia,serif;transition:color .2s var(--ease),border-color .2s var(--ease)}
+.pager button:hover:not(:disabled){color:var(--neon);border-color:var(--neon)}
+.pager button:disabled{opacity:.3}
+@media(min-width:601px){.ledger .scroll{min-height:456px}.ledger table{table-layout:fixed}.ledger th:nth-child(1){width:64px}.ledger th:nth-child(3){width:200px}.ledger th:nth-child(4){width:128px}}
 .creds{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .cred{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;padding:32px}
 .seal{width:56px;height:56px;color:var(--em-l);opacity:.85}
@@ -212,7 +222,7 @@ html.candle .dark{opacity:1;visibility:visible;transition:opacity 1.4s ease}
 @media(min-width:900px){.proj{grid-template-columns:minmax(240px,.75fr) minmax(0,1.25fr);gap:56px}}
 @media(max-width:899px){.rose-stick{height:42svh;z-index:0}.rose{width:auto;height:92%}.plist{padding-top:4vh}.card{min-height:0}.card .num{font-size:80px}.card h3{font-size:38px}}
 @media(max-height:900px){.cue{display:none}}
-@media(max-width:600px){nav{position:absolute}.crow{--pw:80px;--fw:104px}.spider{width:40px}.spider.hs{right:58px;top:138px}.spider.ls{right:64px;top:26px}.frame{top:calc(14px + 92px)}.frame>svg:not(.web){width:44px;height:44px}.frame .c1,.frame .c3{left:-10px}.frame .c2,.frame .c4{right:-10px}.frame .c1,.frame .c2{top:-10px}.frame .c3,.frame .c4{bottom:-10px}.hero{padding-top:150px}.hero .inner{padding-inline:8px}.cta{gap:12px 20px}.cta .btn{padding:0 20px}.eyebrow{font-size:12px;letter-spacing:.24em}.mail{font-size:clamp(22px,6.4vw,40px)}body{font-size:16px}nav ul{font-size:14px;gap:2px 14px}.tl{padding-left:32px}.job::before{left:-28px}.tl::before,.tl .spine{left:4px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mute)}.card{padding:24px}.snd .lbl{display:none}}
+@media(max-width:600px){nav{position:absolute}.crow{--pw:80px;--fw:104px}.spider{width:40px}.spider.hs{right:58px;top:138px}.spider.ls{right:64px;top:26px}.frame{top:calc(14px + 92px)}.frame>svg:not(.web){width:44px;height:44px}.frame .c1,.frame .c3{left:-10px}.frame .c2,.frame .c4{right:-10px}.frame .c1,.frame .c2{top:-10px}.frame .c3,.frame .c4{bottom:-10px}.hero{padding-top:150px}.hero .inner{padding-inline:8px}.cta{gap:12px 20px}.cta .btn{padding:0 20px}.eyebrow{font-size:12px;letter-spacing:.24em}.mail{font-size:clamp(22px,6.4vw,40px)}body{font-size:16px}nav ul{font-size:14px;gap:2px 14px}.tl{padding-left:32px}.job::before{left:-28px}.tl::before,.tl .spine{left:4px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:4px 8px;padding-block:12px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:0}.stack td:nth-child(1){grid-row:span 2}.stack td:nth-child(2){grid-column:2/4}.stack td:nth-child(3){color:var(--mute);font-size:13px}.stack td:nth-child(4){font-size:13px}.card{padding:24px}.snd .lbl{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -315,13 +325,20 @@ html.candle .dark{opacity:1;visibility:visible;transition:opacity 1.4s ease}
         <div class="big-n" id="total">0</div>
         <div style="color:var(--mute)">problems solved</div>
         <div class="bars" id="bars"></div>
-        <p class="fine">Sample entries. Replace them with your own in the LEETCODE list at the bottom of this file.</p>
       </div>
-      <div class="scroll" data-r>
-        <table class="stack">
-          <thead><tr><th>#</th><th>PROBLEM</th><th>PATTERN</th><th>DIFFICULTY</th></tr></thead>
-          <tbody id="rows"></tbody>
-        </table>
+      <div data-r>
+        <div class="pats" id="pats" role="group" aria-label="Filter by pattern"></div>
+        <div class="scroll">
+          <table class="stack">
+            <thead><tr><th>#</th><th>PROBLEM</th><th>PATTERN</th><th>DIFFICULTY</th></tr></thead>
+            <tbody id="rows" aria-live="polite"></tbody>
+          </table>
+        </div>
+        <div class="pager" id="pager">
+          <button type="button" id="pgPrev" aria-label="Previous page">‹</button>
+          <span id="pgInfo"></span>
+          <button type="button" id="pgNext" aria-label="Next page">›</button>
+        </div>
       </div>
     </div>
   </div>
@@ -394,15 +411,41 @@ const PROJECTS = [
   {t:"OpsAgent", yr:"In progress", d:"An agent that plans, picks tools and proposes changes inside an internal tool, working only through a permissioned MCP interface, with human approval on writes and an evaluation suite to catch regressions.", tags:["AI agents","MCP","Evaluation","TypeScript"], href:""},
   {t:"Lib++", yr:"2025", d:"A mobile library app for finding books: ISBN lookup and barcode scanning backed by the Google Books API.", tags:["React Native","Google Books API"], href:""}
 ];
-const LEETCODE = [ /* Sample entries: replace with your own */
-  {n:1, t:"Two Sum", p:"Arrays & hashing", d:"Easy"},
+/* Newest first. Add a new problem at the top; the count, bars, filters and pages update on their own. */
+const LEETCODE = [
+  {n:66, t:"Plus One", p:"Arrays & hashing", d:"Easy"},
+  {n:35, t:"Search Insert Position", p:"Binary search", d:"Easy"},
+  {n:26, t:"Remove Duplicates from Sorted Array", p:"Two pointers", d:"Easy"},
+  {n:9, t:"Palindrome Number", p:"Math", d:"Easy"},
+  {n:49, t:"Group Anagrams", p:"Arrays & hashing", d:"Medium"},
+  {n:242, t:"Valid Anagram", p:"Arrays & hashing", d:"Easy"},
+  {n:217, t:"Contains Duplicate", p:"Arrays & hashing", d:"Easy"},
+  {n:28, t:"Find the Index of the First Occurrence in a String", p:"Strings", d:"Easy"},
   {n:20, t:"Valid Parentheses", p:"Stack", d:"Easy"},
-  {n:206, t:"Reverse Linked List", p:"Linked list", d:"Easy"},
-  {n:3, t:"Longest Substring Without Repeating Characters", p:"Sliding window", d:"Medium"},
-  {n:200, t:"Number of Islands", p:"Graphs", d:"Medium"},
-  {n:146, t:"LRU Cache", p:"Design", d:"Medium"},
-  {n:23, t:"Merge k Sorted Lists", p:"Heap", d:"Hard"}
+  {n:1, t:"Two Sum", p:"Arrays & hashing", d:"Easy"},
+  {n:27, t:"Remove Element", p:"Two pointers", d:"Easy"},
+  {n:3779, t:"Minimum Number of Operations to Have Distinct Elements", p:"Contest", d:"Medium"},
+  {n:3780, t:"Maximum Sum of Three Numbers Divisible by Three", p:"Contest", d:"Medium"},
+  {n:3781, t:"Maximum Score After Binary Swaps", p:"Contest", d:"Medium"},
+  {n:3782, t:"Last Remaining Integer After Alternating Deletion Operations", p:"Contest", d:"Hard"},
+  {n:678, t:"Valid Parenthesis String", p:"Greedy", d:"Medium"},
+  {n:860, t:"Lemonade Change", p:"Greedy", d:"Easy"},
+  {n:455, t:"Assign Cookies", p:"Greedy", d:"Easy"},
+  {n:322, t:"Coin Change", p:"Dynamic programming", d:"Medium"},
+  {n:392, t:"Is Subsequence", p:"Two pointers", d:"Easy"},
+  {n:198, t:"House Robber", p:"Dynamic programming", d:"Medium"},
+  {n:70, t:"Climbing Stairs", p:"Dynamic programming", d:"Easy"},
+  {n:53, t:"Maximum Subarray", p:"Dynamic programming", d:"Medium"},
+  {n:912, t:"Sort an Array", p:"Sorting", d:"Medium"},
+  {n:108, t:"Convert Sorted Array to Binary Search Tree", p:"Trees", d:"Easy"},
+  {n:300, t:"Longest Increasing Subsequence", p:"Dynamic programming", d:"Medium"},
+  {n:746, t:"Min Cost Climbing Stairs", p:"Dynamic programming", d:"Easy"},
+  {n:4, t:"Median of Two Sorted Arrays", p:"Binary search", d:"Hard"},
+  {n:14, t:"Longest Common Prefix", p:"Strings", d:"Easy"},
+  {n:13, t:"Roman to Integer", p:"Strings", d:"Easy"},
+  {n:58, t:"Length of Last Word", p:"Strings", d:"Easy"}
 ];
+const LC_PER_PAGE = 8;
 const CREDS = [
   {t:"B.Sc. Computer Engineering", s:"Akdeniz University · 2022 – 2026", d:"Taught in English. Coursework included computer networks, with a LAN built and configured in Cisco Packet Tracer."},
   {t:"Red Hat System Administration I", s:"RH124 · 2024", d:"Linux command line, users and permissions, services, storage and networking basics."}
@@ -428,7 +471,23 @@ $("plist").insertAdjacentHTML("beforeend", PROJECTS.map((p, i) => {
 const levels = ["Easy","Medium","Hard"], count = d => LEETCODE.filter(x => x.d === d).length, max = Math.max(1, ...levels.map(count));
 $("total").textContent = LEETCODE.length;
 $("bars").innerHTML = levels.map(l => `<div class="bar ${l}"><span>${l}</span><i><b style="width:${count(l)/max*100}%"></b></i><span>${count(l)}</span></div>`).join("");
-$("rows").innerHTML = LEETCODE.map(x => `<tr><td class="n" data-l="#">${esc(x.n)}</td><td data-l="Problem">${esc(x.t)}</td><td data-l="Pattern">${esc(x.p)}</td><td data-l="Difficulty"><span class="dif ${esc(x.d)}">${esc(x.d)}</span></td></tr>`).join("");
+/* ledger: filter by pattern, then page through LC_PER_PAGE rows at a time */
+let lcPat = "All", lcPage = 0;
+const lcPats = [...LEETCODE.reduce((m, x) => m.set(x.p, (m.get(x.p) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+$("pats").innerHTML = [["All", LEETCODE.length], ...lcPats].map(([p, n]) => `<button type="button" data-p="${esc(p)}" aria-pressed="false">${esc(p)}<span>${n}</span></button>`).join("");
+const renderLC = () => {
+  const list = lcPat === "All" ? LEETCODE : LEETCODE.filter(x => x.p === lcPat);
+  const pages = Math.max(1, Math.ceil(list.length/LC_PER_PAGE)); lcPage = clamp(0, pages - 1, lcPage);
+  $("rows").innerHTML = list.slice(lcPage*LC_PER_PAGE, (lcPage + 1)*LC_PER_PAGE).map(x => `<tr><td class="n" data-l="#">${esc(x.n)}</td><td data-l="Problem">${esc(x.t)}</td><td data-l="Pattern">${esc(x.p)}</td><td data-l="Difficulty"><span class="dif ${esc(x.d)}">${esc(x.d)}</span></td></tr>`).join("");
+  $("pgInfo").textContent = `Page ${lcPage + 1} of ${pages}`;
+  $("pgPrev").disabled = lcPage === 0; $("pgNext").disabled = lcPage >= pages - 1;
+  $("pager").hidden = pages < 2;
+  $("pats").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === lcPat));
+};
+$("pats").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; lcPat = b.dataset.p; lcPage = 0; renderLC(); });
+$("pgPrev").addEventListener("click", () => { lcPage--; renderLC(); });
+$("pgNext").addEventListener("click", () => { lcPage++; renderLC(); });
+renderLC();
 const seal = `<svg class="seal" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="32" cy="32" r="30"/><circle cx="32" cy="32" r="23" stroke-dasharray="2 3"/><path d="M32 12 L36 28 L52 32 L36 36 L32 52 L28 36 L12 32 L28 28 Z"/><circle cx="32" cy="32" r="4" fill="currentColor"/></g></svg>`;
 $("credList").innerHTML = CREDS.map(c => `<div class="cred orn" data-r>${seal}<div><h3>${esc(c.t)}</h3><div class="where">${esc(c.s)}</div><p>${esc(c.d)}</p></div></div>`).join("");
 const cards = [...document.querySelectorAll(".card")];
