@@ -667,7 +667,7 @@ const chord = () => {
   }));
 };
 const ramp = (v, s) => { master.gain.cancelScheduledValues(actx.currentTime); master.gain.setValueAtTime(master.gain.value, actx.currentTime); master.gain.linearRampToValueAtTime(v, actx.currentTime + s); };
-const setOn = v => { on = v; btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on); lbl.textContent = on ? (mode === "song" ? "Run to You · slowed" : "Ambient") : "Sound off"; };
+const setOn = v => { on = v; btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on); lbl.textContent = on ? (mode === "song" ? "Theme" : "Ambient") : "Sound off"; };
 btn.addEventListener("click", async () => {
   try {
     if (!actx) mix = graph();
