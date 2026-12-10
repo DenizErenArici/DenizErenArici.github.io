@@ -11,6 +11,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Spectral:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
 <style>
+/* VOICE occasion: a personal portfolio that should feel like an event, still readable by recruiters
+   IDEA a gothic frontispiece in a haunted isle: framed title page, spectral fog, a manuscript in chapters
+   PICTURE WebGL fog that reacts to scroll speed; a black rose that comes apart as you scroll down, its petals drifting into the project cards and forming them; painted crows; silk webs that glint; crows and spiders
+   COLOUR black ground, cool silver ink, #3A2F4F violet haze, #0B9B7B emerald, #3BF5C4 spectral neon, #2F5DA8 saxe blue; no warm hue
+   TYPE Cormorant Garamond display, Spectral text, Cinzel for small inscriptions
+   LAYOUT laptop: centred axial title inside a drawn frame; projects ride a pinned horizontal gallery. phone: same axis, everything stacks */
 :root{color-scheme:dark;--bg:#060607;--panel:rgba(14,13,20,.86);--ink:#e4e6ec;--mute:#959bab;--rule:rgba(150,156,180,.16);--vio:#3A2F4F;--em:#0B9B7B;--em-l:#47d1ad;--neon:#3BF5C4;--sx:#2F5DA8;--sx-l:#7fa6e3;--ease:cubic-bezier(.2,.7,.2,1)}
 /* roles: --neon is the one interactive accent (hover, focus, primary action); --em-l is ornament ink (chapter marks, dates, diamonds); --sx-l is a quiet second ink for data */
 *{box-sizing:border-box;min-width:0}
@@ -378,12 +384,13 @@ html.candle .dark{opacity:1;visibility:visible;transition:opacity 1.4s ease}
 /* ================= Edit your content here ================= */
 /* Music: put the mp3 next to index.html with this name. The site slows it down and adds reverb live.
    If your file is already "slowed + reverb", set SLOW = 1 and REVERB = 0. If the file is missing, an ambient drone plays instead. */
-const SONG = "theme.mp3", SLOW = .85, REVERB = .55, VOLUME = .18;
+const SONG = "run-to-you.mp3", SLOW = .85, REVERB = .55, VOLUME = .18;
 const STACK = ["Java","Go","Python","Spring Boot","Apache Kafka","Debezium","FastAPI","PostgreSQL","Docker","Neo4j","GraphRAG","Linux"];
 const NOW = [
   {st:"IN PROGRESS", t:"OpsAgent", d:"An AI agent layer for an internal operations tool: tool calls through an MCP server, human approval for every write, and an evaluation suite."},
   {st:"DAILY", t:"LeetCode in Java", d:"Working through the core patterns one by one and filing each problem in the ledger below."},
-  {st:"LEARNING", t:"Linux & networking", d:"Going deeper into Linux administration and networking fundamentals, building on my Red Hat training."}
+  {st:"LEARNING", t:"Linux & networking", d:"Going deeper into Linux administration and networking fundamentals, building on my Red Hat training."},
+  {st:"LEARNING", t:"AI/ML engineering", d:"Learning how models are trained, evaluated and served in production, and how to build agentic AI solutions on top of them."}
 ];
 const WORK = [
   {when:"Jul – Aug 2026", t:"Software Engineering Intern", at:"Odine Solutions · İzmir", pts:[
@@ -441,7 +448,7 @@ const LEETCODE = [
 ];
 const LC_PER_PAGE = 8;
 const CREDS = [
-  {t:"B.Sc. Computer Engineering", s:"Akdeniz University · 2022 – 2026", d:"Taught in English."},
+  {t:"B.Sc. Computer Engineering", s:"Akdeniz University · 2022 – 2026", d:"Taught in English. Coursework included computer networks, with a LAN built and configured in Cisco Packet Tracer."},
   {t:"Red Hat System Administration I", s:"RH124 · 2024", d:"Linux command line, users and permissions, services, storage and networking basics."}
 ];
 /* ========================================================== */
@@ -669,7 +676,7 @@ const chord = () => {
   }));
 };
 const ramp = (v, s) => { master.gain.cancelScheduledValues(actx.currentTime); master.gain.setValueAtTime(master.gain.value, actx.currentTime); master.gain.linearRampToValueAtTime(v, actx.currentTime + s); };
-const setOn = v => { on = v; btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on); lbl.textContent = on ? (mode === "song" ? "Theme" : "Ambient") : "Sound off"; };
+const setOn = v => { on = v; btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on); lbl.textContent = on ? (mode === "song" ? "Run to You · slowed" : "Ambient") : "Sound off"; };
 btn.addEventListener("click", async () => {
   try {
     if (!actx) mix = graph();
