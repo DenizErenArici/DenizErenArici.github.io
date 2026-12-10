@@ -375,10 +375,7 @@ html.candle .dark{opacity:1;visibility:visible;transition:opacity 1.4s ease}
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 {
-/* ================= Edit your content here ================= */
-/* Music: put the mp3 next to index.html with this name. The site slows it down and adds reverb live.
-   If your file is already "slowed + reverb", set SLOW = 1 and REVERB = 0. If the file is missing, an ambient drone plays instead. */
-const SONG = "run-to-you.mp3", SLOW = .85, REVERB = .55, VOLUME = .18;
+const SONG = "theme.mp3", SLOW = .85, REVERB = .55, VOLUME = .18;
 const STACK = ["Java","Go","Python","Spring Boot","Apache Kafka","Debezium","FastAPI","PostgreSQL","Docker","Neo4j","GraphRAG","Linux"];
 const NOW = [
   {st:"IN PROGRESS", t:"OpsAgent", d:"An AI agent layer for an internal operations tool: tool calls through an MCP server, human approval for every write, and an evaluation suite."},
@@ -406,7 +403,7 @@ const PROJECTS = [
   {t:"OpsAgent", yr:"In progress", d:"An agent that plans, picks tools and proposes changes inside an internal tool, working only through a permissioned MCP interface, with human approval on writes and an evaluation suite to catch regressions.", tags:["AI agents","MCP","Evaluation","TypeScript"], href:""},
   {t:"Lib++", yr:"2025", d:"A mobile library app for finding books: ISBN lookup and barcode scanning backed by the Google Books API.", tags:["React Native","Google Books API"], href:""}
 ];
-/* Newest first. Add a new problem at the top; the count, bars, filters and pages update on their own. */
+
 const LEETCODE = [
   {n:66, t:"Plus One", p:"Arrays & hashing", d:"Easy"},
   {n:35, t:"Search Insert Position", p:"Binary search", d:"Easy"},
@@ -445,7 +442,7 @@ const CREDS = [
   {t:"B.Sc. Computer Engineering", s:"Akdeniz University · 2022 – 2026", d:"Taught in English. Coursework included computer networks, with a LAN built and configured in Cisco Packet Tracer."},
   {t:"Red Hat System Administration I", s:"RH124 · 2024", d:"Linux command line, users and permissions, services, storage and networking basics."}
 ];
-/* ========================================================== */
+
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = id => document.getElementById(id);
@@ -487,7 +484,7 @@ const seal = `<svg class="seal" viewBox="0 0 64 64" aria-hidden="true"><g fill="
 $("credList").innerHTML = CREDS.map(c => `<div class="cred orn" data-r>${seal}<div><h3>${esc(c.t)}</h3><div class="where">${esc(c.s)}</div><p>${esc(c.d)}</p></div></div>`).join("");
 const cards = [...document.querySelectorAll(".card")];
 
-/* ---------- WebGL fog: violet, saxe and emerald; speeds up and glows with scroll velocity ---------- */
+
 const fog = {};
 try {
   const cv = $("fog"), g = cv.getContext("webgl", {antialias: false, alpha: false});
@@ -529,7 +526,7 @@ try {
   };
 } catch (e) { $("fog").style.display = "none"; }
 
-/* ---------- The rose sheds two petals onto each project: they fall like leaves and stay ---------- */
+
 const fx = $("fx"), fc = fx.getContext("2d");
 let DPR = 1;
 const sizeFx = () => { DPR = Math.min(devicePixelRatio || 1, small ? 1.5 : 2); fx.width = innerWidth*DPR; fx.height = innerHeight*DPR; };
