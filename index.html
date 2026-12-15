@@ -254,6 +254,7 @@ html.candle .dark{opacity:1;visibility:visible;transition:opacity 1.4s ease}
       <a class="btn lead" href="#projects" data-hover>Enter the archive</a>
       <a class="quiet" href="https://github.com/DenizErenArici" data-hover>GitHub</a>
       <a class="quiet" href="https://www.linkedin.com/in/deniz-eren-ar%C4%B1c%C4%B1" data-hover>LinkedIn</a>
+      <a class="quiet pod" href="" data-hover>Podcast</a>
     </div>
   </div>
 </section>
@@ -355,7 +356,7 @@ html.candle .dark{opacity:1;visibility:visible;transition:opacity 1.4s ease}
     <div class="foot" data-r>
       <a class="btn" href="https://github.com/DenizErenArici" data-hover>GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/deniz-eren-ar%C4%B1c%C4%B1" data-hover>LinkedIn</a>
-      
+      <a class="btn pod" href="" data-hover>Podcast on Spotify</a>
     </div>
     <div class="finis" id="finisWrap">
       <button class="finis-seal" id="finis" type="button" aria-pressed="false" data-hover><span class="sr">Read by candlelight</span></button>
@@ -376,10 +377,12 @@ html.candle .dark{opacity:1;visibility:visible;transition:opacity 1.4s ease}
 <script>
 {
 const SONG = "theme.mp3", SLOW = .85, REVERB = .55, VOLUME = .18;
+/* your Spotify podcast link; while it is empty the Podcast buttons stay hidden */
+const PODCAST = "https://open.spotify.com/show/6mOlYEPHGYShVfoJit2nTk?si=b0dd01fb170e4687";
 const STACK = ["Java","Go","Python","Spring Boot","Apache Kafka","Debezium","FastAPI","PostgreSQL","Docker","Neo4j","GraphRAG","Linux"];
 const NOW = [
   {st:"IN PROGRESS", t:"OpsAgent", d:"An AI agent layer for an internal operations tool: tool calls through an MCP server, human approval for every write, and an evaluation suite."},
-  {st:"DAILY", t:"LeetCode in Java & Python", d:"Working through the core patterns one by one and filing each problem in the ledger below."},
+  {st:"DAILY", t:"LeetCode in Java & Python",d:"Working through the core patterns one by one and filing each problem in the ledger below."},
   {st:"LEARNING", t:"Linux & networking", d:"Going deeper into Linux administration and networking fundamentals, building on my Red Hat training."},
   {st:"LEARNING", t:"AI/ML engineering", d:"Learning how models are trained, evaluated and served in production, and how to build agentic AI solutions on top of them."}
 ];
@@ -439,7 +442,7 @@ const LEETCODE = [
 ];
 const LC_PER_PAGE = 8;
 const CREDS = [
-  {t:"B.Sc. Computer Engineering", s:"Akdeniz University · 2022 – 2026", d:"Taught in English. Coursework included computer networks, with a LAN built and configured in Cisco Packet Tracer."},
+  {t:"B.Sc. Computer Engineering", s:"Akdeniz University · 2022 – 2026", d:"Taught in English."},
   {t:"Red Hat System Administration I", s:"RH124 · 2024", d:"Linux command line, users and permissions, services, storage and networking basics."}
 ];
 
@@ -453,7 +456,8 @@ const state = {fade: 1, mx: 0, my: 0, lx: 0, ly: 0, vel: 0, drift: 0};
 const clamp = (a, b, v) => Math.min(b, Math.max(a, v));
 const sstep = (a, b, v) => { const t = clamp(0, 1, (v - a)/(b - a)); return t*t*(3 - 2*t); };
 
-$("mq").innerHTML = STACK.map(s => `<span>${esc(s)}</span>`).join("");
+document.querySelectorAll(".pod").forEach(a => { if (PODCAST) a.href = PODCAST; else a.remove(); });
+$("mq").innerHTML =STACK.map(s => `<span>${esc(s)}</span>`).join("");
 $("nowList").innerHTML = NOW.map(x => `<li class="orn" data-r><div class="st">${esc(x.st)}</div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></li>`).join("");
 $("timeline").innerHTML = WORK.map(w => `<div class="job" data-r><div class="when">${esc(w.when)}</div><div><h3>${esc(w.t)}</h3><div class="where">${esc(w.at)}</div><ul>${w.pts.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div></div>`).join("");
 $("plist").insertAdjacentHTML("beforeend", PROJECTS.map((p, i) => {
