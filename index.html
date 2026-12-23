@@ -384,7 +384,8 @@ const NOW = [
   {st:"IN PROGRESS", t:"OpsAgent", d:"An AI agent layer for an internal operations tool: tool calls through an MCP server, human approval for every write, and an evaluation suite."},
   {st:"DAILY", t:"LeetCode in Java & Python",d:"Working through the core patterns one by one and filing each problem in the ledger below."},
   {st:"LEARNING", t:"Linux & networking", d:"Going deeper into Linux administration and networking fundamentals, building on my Red Hat training."},
-  {st:"LEARNING", t:"AI/ML engineering", d:"Learning how models are trained, evaluated and served in production, and how to build agentic AI solutions on top of them."}
+  {st:"LEARNING", t:"AI/ML engineering", d:"Learning how models are trained, evaluated and served in production, and how to build agentic AI solutions on top of them."},
+  {st:"ON AIR", t:"NoktaÇarpım podcast", d:"A short Turkish-language news podcast that I host and voice: technology and AI, science, literature and cinema. The name joins my two sides, engineering and voice work.", href:PODCAST, link:"Listen on Spotify"}
 ];
 const WORK = [
   {when:"Jul – Aug 2026", t:"Software Engineering Intern", at:"Odine Solutions · İzmir", pts:[
@@ -458,7 +459,7 @@ const sstep = (a, b, v) => { const t = clamp(0, 1, (v - a)/(b - a)); return t*t*
 
 document.querySelectorAll(".pod").forEach(a => { if (PODCAST) a.href = PODCAST; else a.remove(); });
 $("mq").innerHTML =STACK.map(s => `<span>${esc(s)}</span>`).join("");
-$("nowList").innerHTML = NOW.map(x => `<li class="orn" data-r><div class="st">${esc(x.st)}</div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></li>`).join("");
+$("nowList").innerHTML = NOW.map(x => `<li class="orn" data-r><div class="st">${esc(x.st)}</div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>${x.href ? `<p style="margin-top:12px"><a href="${esc(x.href)}" data-hover>${esc(x.link)} ↗</a></p>` : ""}</li>`).join("");
 $("timeline").innerHTML = WORK.map(w => `<div class="job" data-r><div class="when">${esc(w.when)}</div><div><h3>${esc(w.t)}</h3><div class="where">${esc(w.at)}</div><ul>${w.pts.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div></div>`).join("");
 $("plist").insertAdjacentHTML("beforeend", PROJECTS.map((p, i) => {
   const title = p.href ? `<a href="${esc(p.href)}">${esc(p.t)}</a>` : esc(p.t);
